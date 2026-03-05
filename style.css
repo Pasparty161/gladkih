@@ -1,0 +1,576 @@
+/* style.css - Открытка к 8 марта */
+
+/* Подключаем красивые весенние шрифты */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500&display=swap');
+
+/* Сброс стандартных отступов и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(145deg, #fce4e8 0%, #fed9e5 100%);
+    /* Фон с легкими цветами */
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Создаем анимированные цветы на фоне */
+body::before {
+    content: "🌸";
+    font-size: 80px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    opacity: 0.15;
+    transform: rotate(-15deg);
+    animation: floatFlower 8s ease-in-out infinite;
+}
+
+body::after {
+    content: "🌷";
+    font-size: 100px;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0.15;
+    transform: rotate(10deg);
+    animation: floatFlower 10s ease-in-out infinite reverse;
+}
+
+/* Центральный контейнер открытки */
+.card {
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: 40px 30px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Декоративные элементы (цветы по углам карточки) */
+.card__decoration {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.6;
+    z-index: 3;
+}
+
+.card__decoration--tl {
+    top: 15px;
+    left: 20px;
+    transform: rotate(-10deg);
+}
+
+.card__decoration--tr {
+    top: 15px;
+    right: 20px;
+    transform: rotate(10deg);
+}
+
+.card__decoration--bl {
+    bottom: 15px;
+    left: 20px;
+    transform: rotate(10deg);
+}
+
+.card__decoration--br {
+    bottom: 15px;
+    right: 20px;
+    transform: rotate(-10deg);
+}
+
+/* Главный заголовок */
+.card__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #b3455b;
+    margin-bottom: 10px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+    letter-spacing: 2px;
+}
+
+/* Подзаголовок */
+.card__subtitle {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #7f4a5c;
+    margin-bottom: 25px;
+    border-bottom: 2px dashed #e7a9b8;
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+/* Контейнер для основного изображения/иллюстрации */
+.card__image {
+    width: 220px;
+    height: 220px;
+    margin: 15px auto 25px;
+    background: linear-gradient(135deg, #ffe6ef, #ffd5e0);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 30px rgba(180, 70, 100, 0.25);
+    border: 4px solid white;
+    animation: softPulse 4s ease-in-out infinite;
+}
+
+/* Эмодзи внутри круга (можно заменить на картинку) */
+.card__image span {
+    font-size: 100px;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+}
+
+/* Текст поздравления */
+.card__message {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #3f2d35;
+    margin: 30px 0 25px;
+    padding: 0 10px;
+    font-weight: 400;
+}
+
+/* Кнопка для сюрприза или дополнительного действия */
+.card__button {
+    background: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #b3455b;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(179, 69, 91, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    margin-top: 15px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.card__button:hover {
+    background: #b3455b;
+    color: white;
+    box-shadow: 0 15px 30px rgba(179, 69, 91, 0.45);
+    transform: translateY(-3px);
+    border-color: #ffe3e9;
+}
+
+.card__button:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 15px rgba(179, 69, 91, 0.3);
+}
+
+/* Подпись */
+.card__signature {
+    margin-top: 35px;
+    font-size: 1.1rem;
+    color: #a65d70;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.card__signature::before,
+.card__signature::after {
+    content: "~";
+    font-size: 1.5rem;
+    opacity: 0.6;
+}
+
+/* Дополнительные украшения (маленькие цветочки) */
+.flower-star {
+    position: absolute;
+    color: #ffa5b9;
+    font-size: 20px;
+    user-select: none;
+    z-index: 1;
+}
+
+/* Анимации */
+@keyframes floatFlower {
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(-10deg);
+    }
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 15px 30px rgba(180, 70, 100, 0.25);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 25px 40px rgba(180, 70, 100, 0.35);
+    }
+}
+
+/* Адаптивность для маленьких экранов */
+@media (max-width: 480px) {
+    .card {
+        padding: 30px 20px;
+        border-radius: 30px;
+    }
+    
+    .card__title {
+        font-size: 2.4rem;
+    }
+    
+    .card__subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .card__image {
+        width: 170px;
+        height: 170px;
+    }
+    
+    .card__image span {
+        font-size: 70px;
+    }
+    
+    .card__message {
+        font-size: 1rem;
+    }
+    
+    .card__button {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    body::before {
+        font-size: 50px;
+    }
+    
+    body::after {
+        font-size: 70px;
+    }
+}
+
+/* Для очень маленьких экра
+напиши мне код для файла style.css для сайта открытки на 8 марта
+Вот мой файл index.html:
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С Восьмым Марат!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌺 С 8 Марта! 🌺</h1>
+        <p>Спасибо за любовь, заботу и нежность</p>
+    </header>
+
+    <section class="gallery">
+        <img src="авава.jpg">
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Мама</h3>
+            <p>Ты всегда рядом 💑</p>
+        </div>
+
+        <div class="card">
+            <h3>Сестра</h3>
+            <p>Я тебя очень люблю 💕</p>
+        </div>
+        <div class="card">
+            <h3>бабушка Оля</h3>
+            <p>Ты солнышко💓</p>
+        </div>
+        <div class="card">
+            <h3>Ещё Бабушка Галя</h3>
+            <p>Очень люблю💖</p>
+        </div>
+    </section>
+
+    <button class="=surprise-btn">Открыть сюрпиз</button>
+
+    <div class="surprise">
+       💓  Вы самые лучшие! 💓
+    </div>
+</body>
+</htm1>
+Вот код для файла style.css, который идеально подойдет под твой index.html:
+
+css
+/* style.css - Открытка к 8 марта */
+
+/* Подключаем красивые шрифты */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap');
+
+/* Базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    background: linear-gradient(135deg, #fce8f0 0%, #fbdae9 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* Header стили */
+header {
+    text-align: center;
+    margin: 30px 0 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(199, 120, 150, 0.2);
+    max-width: 800px;
+    width: 100%;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #b13e5e;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.3rem;
+    color: #782e46;
+    font-weight: 400;
+    background: rgba(255, 255, 255, 0.5);
+    display: inline-block;
+    padding: 8px 25px;
+    border-radius: 40px;
+}
+
+/* Галерея (фото) */
+.gallery {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.gallery img {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    border-radius: 30px;
+    box-shadow: 0 20px 35px rgba(148, 67, 97, 0.4);
+    border: 5px solid white;
+    transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.02) rotate(1deg);
+}
+
+/* Секция с карточками */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 40px 0;
+    max-width: 1200px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 25px 20px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(179, 102, 129, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 40px rgba(179, 102, 129, 0.4);
+    background: white;
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    color: #bc4e6f;
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+}
+
+.card p {
+    font-size: 1.1rem;
+    color: #4a2f3a;
+    line-height: 1.5;
+}
+
+/* Кнопка сюрприза */
+.surprise-btn {
+    background: #bc4e6f;
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    font-size: 1.3rem;
+    border-radius: 60px;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 0 #732b42, 0 10px 25px rgba(188, 78, 111, 0.4);
+    transition: all 0.1s ease;
+    margin: 20px 0 15px;
+    border: 2px solid #ffe2ec;
+}
+
+.surprise-btn:hover {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #732b42, 0 12px 30px rgba(188, 78, 111, 0.5);
+}
+
+.surprise-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0 0 #732b42, 0 15px 30px rgba(188, 78, 111, 0.4);
+}
+
+/* Блок с сюрпризом */
+.surprise {
+    background: white;
+    padding: 25px 40px;
+    border-radius: 100px;
+    font-size: 2rem;
+    color: #bc4e6f;
+    font-weight: bold;
+    margin: 20px 0 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 3px dashed #f5a3b9;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+/* Декоративные элементы на фоне */
+body::before {
+    content: "🌸";
+    font-size: 100px;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    opacity: 0.1;
+    transform: rotate(-15deg);
+    z-index: -1;
+}
+
+body::after {
+    content: "🌷";
+    font-size: 130px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0.1;
+    transform: rotate(15deg);
+    z-index: -1;
+}
+
+/* Анимации */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+        background: #fff0f5;
+    }
+}
+
+/* Исправление опечатки в классе кнопки */
+button [class*="surprise-btn"] {
+    /* Этот селектор исправит случай с = вместо - */
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 700px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    header p {
+        font-size: 1.1rem;
+    }
+    
+    .cards {
+        gap: 15px;
+    }
+    
+    .card {
+        width: 180px;
+        padding: 20px 15px;
+    }
+    
+    .card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .surprise {
+        font-size: 1.5rem;
+        padding: 20px 30px;
+    }
+}
+
+@media (max-width: 450px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .card {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .surprise-btn {
+        padding: 14px 30px;
+        font-size: 1.1rem;
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .surprise {
+        font-size: 1.3rem;
+        padding: 15px 20px;
+        border-radius: 50px;
+    }
+}
+

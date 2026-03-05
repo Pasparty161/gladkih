@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>С Восьмым Марта!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌺 С 8 Марта! 🌺</h1>
+        <p>Спасибо за любовь, заботу и нежность</p>
+    </header>
+
+    <section class="gallery">
+        <img src="авава.jpg">
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <h3>Мама</h3>
+            <p>Ты всегда рядом 💑</p>
+        </div>
+
+        <div class="card">
+            <h3>Сестра</h3>
+            <p>Я тебя очень люблю 💕</p>
+        </div>
+        <div class="card">
+            <h3>бабушка Оля</h3>
+            <p>Ты солнышко💓</p>
+        </div>
+        <div class="card">
+            <h3>Ещё Бабушка Галя</h3>
+            <p>Очень люблю💖</p>
+        </div>
+    </section>
+
+    <button class="surprise-btn">Открыть сюрприз</button>
+
+        <div class="surprise">
+       💓  Вы самые лучшие! 💓
+    </div>
+
+    <!-- Простой скрипт для кнопки -->
+    <script>
+        document.querySelector('.surprise-btn').onclick = function() {
+            let surprise = document.querySelector('.surprise');
+            if (surprise.style.display === 'none') {
+                surprise.style.display = 'block';
+                this.textContent = 'Закрыть сюрприз';
+            } else {
+                surprise.style.display = 'none';
+                this.textContent = 'Открыть сюрприз';
+            }
+        }
+        
+        // Скрываем сюрприз при загрузке
+        document.querySelector('.surprise').style.display = 'none';
+    </script>
+</body>
+
+</body>
+</html>
+
